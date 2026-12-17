@@ -3,15 +3,17 @@ import java.util.*;
 
 public class Persister
 {
+    private static final String FILE_NAME = "users.txt";
+
     public static void save(ArrayList<User> users) throws IOException
     {
-        File file = new File("users.txt");
-        FileWriter fw = new FileWriter(file);
-        BufferedWriter bw = new BufferedWriter(fw);
-        for(User user : users)
+        try (BufferedWriter writer = new BufferedWriter(new FileWriter(FILE_NAME)))
         {
-            bw.write(user.getName());
-            bw.write(user.getId());
+            for (User user : users)
+            {
+                writer.write(user.getName() + ";" + user.getId());
+                writer.newLine();
+            }
         }
     }
 }

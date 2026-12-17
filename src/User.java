@@ -47,7 +47,7 @@ public class User
     {
         if (o instanceof User other)
         {
-            return other.name.(equals(name));
+            return other.name.equals(name);
         }
         return false;
     }
