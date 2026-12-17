@@ -1,23 +1,23 @@
 public class User
 {
+    private static final int MAX_NAME_LENGTH = 100;
+
     public int id;
     public String name;
     public String address;
 
-    public User(int id, String name){
+    public User(int id, String name)
+    {
         this.id = id;
-        if(name.length() < 0 || name.length() > 100) 
-        {
-            return; 
-        }
         setName(name);
     }
 
     public void setName(String name)
     {
-        if(name.length() < 0)
+        if (name == null || name.isBlank() || name.length() > MAX_NAME_LENGTH)
         {
-            return; 
+            throw new IllegalArgumentException(
+                "Name must be between 1 and " + MAX_NAME_LENGTH + " characters");
         }
         this.name = name;
     }
