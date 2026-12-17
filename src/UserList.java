@@ -6,11 +6,11 @@ public class UserList
 
     public void add(User user)
     {
-        this.users.add(user);
-        if(user == null)
+        if (user == null)
         {
             return;
         }
+        users.add(user);
     }
 
     public ArrayList<User> getUsers()

@@ -43,9 +43,11 @@ public class User
     }
 
     @Override
-    public boolean equals(Object o){
-        if(o instanceof User other){
-            return other.name == name;
+    public boolean equals(Object o)
+    {
+        if (o instanceof User other)
+        {
+            return other.name.(equals(name));
         }
         return false;
     }
