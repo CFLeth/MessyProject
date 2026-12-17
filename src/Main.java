@@ -1,4 +1,4 @@
-import java.io.IOException;
+import java.io.*;
 
 public class Main
 {
@@ -13,11 +13,11 @@ public class Main
         list.add(u2);
         list.add(u3);
 
-        System.out.println(list.getu().contains(new User(11, "Bob")));
+        System.out.println(list.getUsers().contains(new User(11, "Bob")));
 
         try
         {
-            Persister.s(list.getu());
+            Persister.save(list.getUsers());
         }
         catch (IOException e)
         {
