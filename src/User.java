@@ -6,9 +6,9 @@ public class User
 
     public User(int id, String name){
         this.id = id;
-        if(name.length() < 0 || name.length() > 100) // Testing length
+        if(name.length() < 0 || name.length() > 100) 
         {
-            return; //If string is invalid, we dont try to store it
+            return; 
         }
         setName(name);
     }
@@ -17,7 +17,7 @@ public class User
     {
         if(name.length() < 0)
         {
-            return; //If string is invalid, we dont try to store it
+            return; 
         }
         this.name = name;
     }
